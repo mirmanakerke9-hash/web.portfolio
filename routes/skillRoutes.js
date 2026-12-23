@@ -1,0 +1,15 @@
+
+const router = require('express').Router();
+
+const controller = require('../controllers/skillController');
+const { validateSkill } = require('../middleware/validation');
+
+router.get('/', controller.getSkills);
+router.get('/:id', controller.getSkill);
+
+router.post('/', validateSkill, controller.createSkill);
+router.put('/:id', validateSkill, controller.updateSkill);
+
+router.delete('/:id', controller.deleteSkill);
+
+module.exports = router;
